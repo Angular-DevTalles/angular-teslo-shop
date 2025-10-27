@@ -1,1 +1,45 @@
 /* You can add global styles to this file, and also import other style files */
+@import 'tailwindcss';
+
+/* Define la fuente Montserrat */
+@font-face {
+  font-family: 'Montserrat';
+  src: url('../public/assets//fonts//montserrat/montserrat-alternates-medium.ttf')
+    format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Define los keyframes exactamente como los querías */
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Configura la fuente personalizada */
+@layer theme {
+  :root {
+    --font-montserrat: 'Montserrat', sans-serif;
+  }
+}
+
+/* Crea la clase utilitaria */
+@layer utilities {
+  .font-montserrat {
+    font-family: var(--font-montserrat);
+  }
+
+  /* Crea la animación personalizada */
+  .animate-fadeIn {
+    animation: fadeIn 0.3s ease-in-out;
+  }
+}
+
+@plugin "daisyui" {
+  themes: night --default;
+}
